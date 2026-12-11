@@ -77,6 +77,30 @@ export default function Home() {
     },
   ];
 
+  const featuredCertifications = [
+    {
+      name: 'AWS Certified Cloud Practitioner',
+      issuer: 'Amazon Web Services Training and Certification',
+      badges: ['Certification', 'Foundational'],
+      issued: 'December 11, 2026',
+      expires: 'December 11, 2029',
+      description:
+        'Earners of this certification have a fundamental understanding of IT services and their uses in the AWS Cloud. They demonstrated cloud fluency and foundational AWS knowledge. Badge owners are able to identify essential AWS services necessary to set up AWS-focused projects.',
+      skills: [
+        'AWS',
+        'AWS Certification',
+        'AWS Cloud',
+        'Amazon Web Services',
+        'Cloud Certification',
+        'Cloud Computing',
+        'Cloud Platform',
+        'Cloud Services',
+      ],
+      logo: '/aws-certified-cloud-practitioner.png',
+      link: 'https://www.credly.com/badges/c75bff87-21e0-4fbe-b0ed-eccc01c81151/public_url',
+    },
+  ];
+
   const certifications = [
     { name: 'AWS re/Start Graduate', issuer: 'Amazon Web Services Training and Certification', link: 'https://www.credly.com/badges/a3c6362c-ee8a-48df-96e8-54d0fad55576/public_url' },
     { name: 'Data Analysis with R Programming', issuer: 'Coursera (Nov 9, 2024)', link: 'https://coursera.org/verify/AXL5Y0ISQJEL' },
@@ -179,7 +203,7 @@ export default function Home() {
                   AI/ML Engineer&nbsp;&amp;&nbsp;<em>Full Stack Developer</em>_
                 </p>
                 <p className="hero-desc">
-                  BS in Computer Science graduate and AWS re/Start graduate blending full-stack
+                  BS in Computer Science graduate, AWS Certified Cloud Practitioner, and AWS re/Start graduate blending full-stack
                   web development, cloud infrastructure, and advanced artificial intelligence.
                   Specializing in neural network architectures, predictive modeling, and data analytics.
                 </p>
@@ -227,8 +251,8 @@ export default function Home() {
             <div className="about-grid">
               <div className="about-text">
                 <p>
-                  I&apos;m a passionate Computer Science graduate from Cavite State University – CCAT Campus
-                  and an AWS re/Start graduate, with a strong focus on building intelligent systems,
+                  I&apos;m a passionate Computer Science graduate from Cavite State University – CCAT Campus,
+                  an AWS Certified Cloud Practitioner, and an AWS re/Start graduate, with a strong focus on building intelligent systems,
                   cloud-ready infrastructure, and clean, performant web applications. I thrive at the
                   intersection of data science, cloud computing, and software engineering.
                 </p>
@@ -253,8 +277,8 @@ export default function Home() {
                 <div className="highlight-item">
                   <div className="highlight-icon">☁️</div>
                   <div>
-                    <h4>AWS re/Start Graduate</h4>
-                    <p>Cloud Computing &amp; Infrastructure</p>
+                    <h4>AWS Certified Cloud Practitioner</h4>
+                    <p>AWS re/Start Graduate · Cloud Computing &amp; Infrastructure</p>
                   </div>
                 </div>
                 <div className="highlight-item">
@@ -307,6 +331,59 @@ export default function Home() {
             <h2 className="section-title">Certifications</h2>
             <div className="section-divider" />
             <div className="cert-grid">
+              {featuredCertifications.map((cert) => (
+                <div className="cert-card cert-card-featured" key={cert.name}>
+                  <a
+                    href={cert.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="cert-logo-link"
+                    aria-label={`View ${cert.name} badge on Credly`}
+                    title="Verify badge on Credly"
+                  >
+                    <Image
+                      src={cert.logo}
+                      alt={`${cert.name} badge`}
+                      width={140}
+                      height={140}
+                      className="cert-badge-img"
+                    />
+                    <span className="cert-logo-hint">
+                      Verify on Credly
+                      <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                    </span>
+                  </a>
+
+                  <div className="cert-featured-body">
+                    <div className="cert-featured-header">
+                      <h3 className="cert-featured-title">{cert.name}</h3>
+                      <div className="cert-featured-badges">
+                        {cert.badges.map((badge) => (
+                          <span key={badge} className="cert-meta-pill">{badge}</span>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="cert-featured-sub">
+                      <span className="cert-issuer">Issued by {cert.issuer}</span>
+                      <span className="cert-dates">
+                        Issued: {cert.issued} · Expires: {cert.expires}
+                      </span>
+                    </div>
+
+                    <p className="cert-featured-desc">{cert.description}</p>
+
+                    <div className="cert-featured-skills">
+                      <span className="cert-skills-label">Skills</span>
+                      <div className="skill-tags">
+                        {cert.skills.map((skill) => (
+                          <span key={skill} className="skill-tag">{skill}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ))}
               {certifications.map((c) => {
                 const CardWrapper = c.link ? 'a' : 'div';
                 const wrapperProps = c.link
